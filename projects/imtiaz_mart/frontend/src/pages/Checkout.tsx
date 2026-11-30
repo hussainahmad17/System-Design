@@ -35,8 +35,11 @@ export default function Checkout() {
       <section className="container section empty-checkout" role="status">
         <h1>Thank you, your order is placed</h1>
         <p className="lede">Order <strong>{order.number}</strong>, total {formatPrice(order.totalCents)}, paid in cash on delivery.</p>
-        <p className="muted">We'll send updates to {user?.email}.</p>
-        <Link to="/collections/best-sellers" className="btn btn--primary">Continue shopping</Link>
+        <p className="muted">We'll send updates to {user?.email}. You can follow it any time from your account.</p>
+        <div className="empty__ctas">
+          <Link to={`/pages/track-order?order=${order.number}`} className="btn btn--primary">Track this order</Link>
+          <Link to="/collections/best-sellers" className="btn btn--outline">Continue shopping</Link>
+        </div>
       </section>
     );
   }
@@ -82,26 +85,36 @@ export default function Checkout() {
   };
   const nameOf = (productId: string) => lines.find((l) => l.productId === productId)?.name ?? "An item";
 
+  // Guests sign in BEFORE they see the address form. Otherwise they type a full address,
+  // hit "sign in", and lose everything they typed when the page changes.
+  const from = { from: "/checkout" }; // after signing in, come straight back here
+  const guestStep = (
+    <div className="checkout__form">
+      <h1 className="checkout__title">Checkout</h1>
+      <section className="checkout__gate">
+        <h2>Sign in to check out</h2>
+        <p className="muted">We ask for an account so you can track your order and see it in your order history. Your cart is saved.</p>
+        <Link to="/account/login" state={from} className="btn btn--primary btn--block">Sign in</Link>
+        <Link to="/account/register" state={from} className="btn btn--outline btn--block">Create an account</Link>
+      </section>
+    </div>
+  );
+
   return (
     <div className="checkout">
-      {/* key: re-mount once the session is restored, so the account's details pre-fill the fields */}
+      {status === "guest" ? guestStep : (
+      /* key: re-mount once the session is restored, so the account's details pre-fill the fields */
       <form className="checkout__form" onSubmit={onSubmit} key={user?.id ?? "guest"}>
         <h1 className="visually-hidden">Checkout</h1>
         <section>
-          <div className="checkout__head">
-            <h2>Contact</h2>
-            {status === "guest" && (
-              // state.from: after signing in, come straight back to checkout
-              <Link to="/account/login" state={{ from: "/checkout" }} className="link">Sign in</Link>
-            )}
-          </div>
+          <h2>Contact</h2>
           {user ? (
             <p className="checkout__account">
               Signed in as <strong>{user.email}</strong>
               <input type="hidden" name="email" value={user.email} />
             </p>
           ) : (
-            <p className="form-note">Sign in to place an order, so you can track it from your account.</p>
+            <p className="form-note" role="status">Checking your sign-in…</p>
           )}
         </section>
 
@@ -123,9 +136,9 @@ export default function Checkout() {
           <div className="field"><label htmlFor="address">Address</label><input id="address" name="address" className="input" required minLength={3} maxLength={120} autoComplete="street-address" /></div>
           <div className="field-row">
             <div className="field"><label htmlFor="city">City</label><input id="city" name="city" className="input" required autoComplete="address-level2" /></div>
-            <div className="field"><label htmlFor="postal">Postal code</label><input id="postal" name="postal" className="input" required autoComplete="postal-code" inputMode="numeric" pattern="[0-9A-Za-z \-]{3,10}" /></div>
+            <div className="field"><label htmlFor="postal">Postal code</label><input id="postal" name="postal" className="input" required autoComplete="postal-code" autoCapitalize="characters" pattern="[0-9A-Za-z \-]{3,10}" title="3 to 10 letters or numbers, for example 54000 or SW1A 1AA" /></div>
           </div>
-          <div className="field"><label htmlFor="phone">Phone</label><input id="phone" name="phone" className="input" type="tel" required autoComplete="tel" pattern="\+?[0-9 \(\)\-]{7,20}" /></div>
+          <div className="field"><label htmlFor="phone">Phone</label><input id="phone" name="phone" className="input" type="tel" required autoComplete="tel" pattern="\+?[0-9 \(\)\-]{7,20}" title="7 to 20 digits, for example +92 300 1234567" /></div>
         </section>
 
         <section>
@@ -168,14 +181,11 @@ export default function Checkout() {
           </div>
         )}
 
-        {status === "guest" ? (
-          <Link to="/account/login" state={{ from: "/checkout" }} className="btn btn--primary btn--block">Sign in to place your order</Link>
-        ) : (
-          <button type="submit" className="btn btn--primary btn--block" disabled={status !== "authed" || phase.kind === "sending"}>
-            {phase.kind === "sending" ? "Placing your order…" : `Place order, ${formatPrice(total)}`}
-          </button>
-        )}
+        <button type="submit" className="btn btn--primary btn--block" disabled={status !== "authed" || phase.kind === "sending"}>
+          {phase.kind === "sending" ? "Placing your order…" : `Place order, ${formatPrice(total)}`}
+        </button>
       </form>
+      )}
 
       <aside className="checkout__summary" aria-label="Order summary">
         {/* Collapsed on phones so the form comes first; always open on desktop */}

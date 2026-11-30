@@ -8,5 +8,5 @@
 }
 .auth__tabs { display: flex; gap: 28px; margin-bottom: 40px; border-bottom: 1px solid var(--suede); }
 .auth__tab { padding: 10px 0; margin-bottom: -1px; text-decoration: none; color: var(--muted); border-bottom: 2px solid transparent; }
-.auth__tab[aria-selected="true"] { color: var(--espresso); border-bottom-color: var(--espresso); }
+.auth__tab[aria-current="page"] { color: var(--espresso); border-bottom-color: var(--espresso); }
 .auth__forgot { font-size: var(--fs-sm); margin-top: -4px; }

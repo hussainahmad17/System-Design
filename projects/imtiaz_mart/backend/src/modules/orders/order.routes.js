@@ -3,7 +3,7 @@ import { z } from "zod";
 import { HttpError } from "../../lib/httpError.js";
 import { limiter } from "../../lib/rateLimit.js";
 import { requireAuth } from "../../middleware/requireAuth.js";
-import { placeOrder } from "./order.service.js";
+import { getOrderForUser, listOrdersForUser, placeOrder } from "./order.service.js";
 
 // The client sends only WHAT it wants (product, size, qty). Never prices or totals:
 // those come from the database inside the transaction.
@@ -45,4 +45,25 @@ orderRouter.post("/", orderLimit, requireAuth, async (req, res) => {
   const { order, replayed } = await placeOrder({ userId: req.auth.userId, idempotencyKey: key.data, ...input });
   // 201 = created now; 200 = this key already made this order (safe retry)
   res.status(replayed ? 200 : 201).json({ order });
+});
+
+// ---------- Reading orders (account page, track order page) ----------
+// Same service functions the support chat uses. Both are scoped to the signed-in user,
+// so a customer can never read someone else's order, even with a valid order number.
+const readLimit = limiter("order-reads", 120, 15 * 60 * 1000, "Too many requests. Try again in a few minutes.");
+const orderNumberSchema = z.string().trim().toUpperCase().regex(/^SC-[0-9A-F]{8}$/, "Order numbers look like SC-32833A06");
+
+// GET /api/v1/orders   the user's 10 newest orders (bounded: uses the user_recent index, never a full scan)
+orderRouter.get("/", readLimit, requireAuth, async (req, res) => {
+  const orders = await listOrdersForUser(req.auth.userId, 10);
+  res.json({ orders });
+});
+
+// GET /api/v1/orders/SC-32833A06
+orderRouter.get("/:number", readLimit, requireAuth, async (req, res) => {
+  const number = orderNumberSchema.parse(req.params.number);
+  const order = await getOrderForUser(req.auth.userId, number);
+  // Same 404 for "does not exist" and "belongs to someone else": never confirm other people's orders
+  if (!order) throw new HttpError(404, "ORDER_NOT_FOUND", `We couldn't find order ${number} on your account.`);
+  res.json({ order });
 });

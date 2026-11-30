@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "react-router";
 import { useCart } from "../cart/CartContext";
 import { formatPrice, type Product } from "../data/catalog";
 import Img from "./Img";
@@ -40,18 +41,27 @@ export default function ProductCard({ product, priority = false }: { product: Pr
       </div>
 
       {picking ? (
-        <div className={`card__sizes ${product.sizes.length > 6 ? "card__sizes--4" : ""}`} role="group" aria-label={`Choose a size for ${product.name}`}>
-          {product.sizes.map((s) => (
-            <button key={s} className="size-btn" onClick={() => choose(s)}>{s}</button>
-          ))}
+        <div className="card__picker">
+          <div className="card__picker-head">
+            <span className="form-note">Choose a size</span>
+            <button className="link card__cancel" onClick={() => setPicking(false)}>Cancel</button>
+          </div>
+          <div className={`card__sizes ${product.sizes.length > 6 ? "card__sizes--4" : ""}`} role="group" aria-label={`Choose a size for ${product.name}`}>
+            {product.sizes.map((s) => (
+              <button key={s} className="size-btn" onClick={() => choose(s)}>{s}</button>
+            ))}
+          </div>
         </div>
       ) : (
-        <button
-          className="btn btn--outline btn--block card__add"
-          onClick={() => (oneSize ? choose(product.sizes[0] ?? "One size") : setPicking(true))}
-        >
-          {addedLabel || "Add to cart"}
-        </button>
+        <>
+          <button
+            className="btn btn--outline btn--block card__add"
+            onClick={() => (oneSize ? choose(product.sizes[0] ?? "One size") : setPicking(true))}
+          >
+            {addedLabel || "Add to cart"}
+          </button>
+          {added && <Link to="/cart" className="link card__view-cart">View cart</Link>}
+        </>
       )}
       <p className="visually-hidden" aria-live="polite">{added ? `${product.name}${oneSize ? "" : `, size ${added}`}, added to cart` : ""}</p>
     </article>

@@ -88,10 +88,11 @@ export default function Auth({ mode }: { mode: "login" | "register" }) {
     <section className="auth">
       <Img id="1727524366429-27de8607d5f6" alt="" ratio={1.3} sizes="50vw" className="auth__img" />
       <div className="auth__panel">
-        <div className="auth__tabs" role="tablist" aria-label="Account">
-          <Link to="/account/login" state={location.state} role="tab" aria-selected={isLogin} className="auth__tab">Sign in</Link>
-          <Link to="/account/register" state={location.state} role="tab" aria-selected={!isLogin} className="auth__tab">Create account</Link>
-        </div>
+        {/* Two pages, not tabs: plain links, with aria-current marking the one you are on */}
+        <nav className="auth__tabs" aria-label="Sign in or create an account">
+          <Link to="/account/login" state={location.state} aria-current={isLogin ? "page" : undefined} className="auth__tab">Sign in</Link>
+          <Link to="/account/register" state={location.state} aria-current={!isLogin ? "page" : undefined} className="auth__tab">Create account</Link>
+        </nav>
 
         <h1>{isLogin ? "Welcome back" : "Create your account"}</h1>
         <p className="muted">
@@ -156,8 +157,8 @@ export default function Auth({ mode }: { mode: "login" | "register" }) {
           </div>
 
           {isLogin && (
-            <p className="auth__forgot">
-              <a href="#" className="link" onClick={(e) => e.preventDefault()}>Forgot your password?</a>
+            <p className="auth__forgot form-note">
+              Forgot your password? <Link to="/pages/contact" className="link">Contact us</Link> and we'll help you reset it.
             </p>
           )}
 

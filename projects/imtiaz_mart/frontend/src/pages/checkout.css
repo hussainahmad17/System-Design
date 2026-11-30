@@ -74,3 +74,9 @@
 .totals dd { margin: 0; }
 .totals__grand { padding-top: 10px; font-size: var(--fs-md); font-weight: 500; }
 .checkout__account { margin: 0; padding: 14px 16px; background: var(--hide); font-size: var(--fs-sm); }
+
+/* Guest step: sign in before the address form */
+.checkout__title { font-size: var(--fs-2xl); margin: 0; }
+.checkout__gate { display: grid; gap: 12px; padding: 28px; border: 1px solid var(--suede); }
+.checkout__gate h2 { margin: 0; }
+.checkout__gate p { margin: 0 0 8px; }

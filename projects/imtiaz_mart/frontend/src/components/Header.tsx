@@ -23,6 +23,15 @@ export default function Header() {
   const menuOpen = menuAt === pathname;
   const searchOpen = searchAt === here;
   const searchButton = useRef<HTMLButtonElement>(null);
+  const menuButton = useRef<HTMLButtonElement>(null);
+  const drawerClose = useRef<HTMLButtonElement>(null);
+
+  // Closing on purpose (Escape, scrim, close button) puts focus back on the menu button.
+  // Following a link inside closes it too, but focus then belongs to the new page.
+  const closeMenu = () => {
+    setMenuAt(null);
+    menuButton.current?.focus();
+  };
 
   const closeSearch = () => {
     setSearchAt(null);
@@ -32,7 +41,12 @@ export default function Header() {
   useEffect(() => {
     if (!menuOpen) return;
     document.body.style.overflow = "hidden";
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setMenuAt(null);
+    drawerClose.current?.focus(); // keyboard and screen-reader users start inside the menu
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      setMenuAt(null);
+      menuButton.current?.focus();
+    };
     window.addEventListener("keydown", onKey);
     return () => {
       document.body.style.overflow = "";
@@ -58,7 +72,7 @@ export default function Header() {
       <p className="announce">Free shipping on orders over $300, and free repairs for life</p>
       <header className="header">
         <div className="container header__inner">
-          <button className="icon-btn header__menu" aria-label="Open menu" aria-expanded={menuOpen} onClick={() => setMenuAt(pathname)}>
+          <button ref={menuButton} className="icon-btn header__menu" aria-label="Open menu" aria-expanded={menuOpen} onClick={() => setMenuAt(pathname)}>
             <MenuIcon />
           </button>
 
@@ -107,9 +121,9 @@ export default function Header() {
       )}
 
       <div className={`drawer ${menuOpen ? "is-open" : ""}`} aria-hidden={!menuOpen} inert={!menuOpen}>
-        <div className="drawer__scrim" onClick={() => setMenuAt(null)} />
+        <div className="drawer__scrim" onClick={closeMenu} />
         <nav className="drawer__panel" aria-label="Menu">
-          <button className="icon-btn drawer__close" aria-label="Close menu" onClick={() => setMenuAt(null)}>
+          <button ref={drawerClose} className="icon-btn drawer__close" aria-label="Close menu" onClick={closeMenu}>
             <CloseIcon />
           </button>
           <ul className="drawer__primary">
@@ -125,7 +139,7 @@ export default function Header() {
             <li><Link to="/pages/faq">FAQ</Link></li>
             <li><Link to="/pages/about">About us</Link></li>
             <li><Link to="/pages/contact">Contact us</Link></li>
-            <li>{status === "authed" ? <Link to="/account">My account</Link> : <Link to="/account/login">Sign in</Link>}</li>
+            <li>{status === "authed" ? <Link to="/account">My account and orders</Link> : <Link to="/account/login">Sign in</Link>}</li>
           </ul>
         </nav>
       </div>

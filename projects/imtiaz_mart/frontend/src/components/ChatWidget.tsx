@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
-import { Link } from "react-router";
+import { Link, useLocation } from "react-router";
 import { useAuth } from "../auth/AuthContext";
 import { sendChat, type ChatMessage } from "../data/chat";
 import { ApiError } from "../lib/http";
@@ -110,6 +110,7 @@ function Conversation({ active }: { active: boolean }) {
 
 export default function ChatWidget() {
   const { status, user } = useAuth();
+  const { pathname, search } = useLocation();
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
@@ -133,7 +134,8 @@ export default function ChatWidget() {
         ) : (
           <div className="chat__guest">
             <p>Sign in to chat with us. We need to know who you are before we can look up your orders.</p>
-            <Link to="/account/login" className="btn btn--primary btn--block" onClick={() => setOpen(false)}>Sign in</Link>
+            {/* state.from: after signing in, come back to the page the visitor was on */}
+            <Link to="/account/login" state={{ from: pathname + search }} className="btn btn--primary btn--block" onClick={() => setOpen(false)}>Sign in</Link>
             <p className="muted">Just browsing? The <Link to="/pages/faq" className="link" onClick={() => setOpen(false)}>FAQ</Link> covers shipping, returns and sizing.</p>
           </div>
         )}

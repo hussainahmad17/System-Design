@@ -25,6 +25,7 @@ type Action =
   | { type: "add"; product: Product; size: string }
   | { type: "setQty"; key: string; qty: number }
   | { type: "remove"; key: string }
+  | { type: "restore"; line: CartLine; index: number }
   | { type: "clear" };
 
 const MAX_QTY = 10;
@@ -50,6 +51,12 @@ function reducer(lines: CartLine[], action: Action): CartLine[] {
     }
     case "remove":
       return lines.filter((l) => lineKey(l) !== action.key);
+    case "restore": {
+      // Undo a remove: put the line back where it was. If it was added again meanwhile, keep that one.
+      if (!isLine(action.line) || lines.some((l) => lineKey(l) === lineKey(action.line))) return lines;
+      const at = Math.min(Math.max(0, action.index), lines.length);
+      return [...lines.slice(0, at), action.line, ...lines.slice(at)];
+    }
     case "clear":
       return [];
   }
@@ -80,6 +87,7 @@ interface CartValue {
   add: (product: Product, size: string) => void;
   setQty: (key: string, qty: number) => void;
   remove: (key: string) => void;
+  restore: (line: CartLine, index: number) => void;
   clear: () => void;
 }
 
@@ -105,6 +113,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
       add: (product, size) => dispatch({ type: "add", product, size }),
       setQty: (key, qty) => dispatch({ type: "setQty", key, qty }),
       remove: (key) => dispatch({ type: "remove", key }),
+      restore: (line, index) => dispatch({ type: "restore", line, index }),
       clear: () => dispatch({ type: "clear" }),
     };
   }, [lines]);

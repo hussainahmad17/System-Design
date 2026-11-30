@@ -8,6 +8,7 @@ import { ApiError } from "../lib/http";
 import "../components/product-card.css";
 import "./collection.css";
 import NotFound from "./NotFound";
+import { KEEP_SCROLL, scrollToStart } from "../lib/scroll";
 
 const PAGE_SIZE = 10;
 
@@ -76,8 +77,8 @@ export default function Collection() {
     const p = new URLSearchParams();
     if (!isBestSellers && sort !== "best-selling") p.set("sort", sort);
     for (const [k, v] of Object.entries(next)) if (v) p.set(k, v);
-    setParams(p);
-    listTop.current?.scrollIntoView({ block: "start" });
+    setParams(p, KEEP_SCROLL);
+    scrollToStart(listTop.current); // a new page: glide to the top of the list, not the top of the site
   };
 
   const loading = result?.key !== requestKey;
@@ -109,7 +110,9 @@ export default function Collection() {
                 onChange={(e) => {
                   const p = new URLSearchParams();
                   if (e.target.value !== "best-selling") p.set("sort", e.target.value);
-                  setParams(p); // a new sort starts again at page 1: old cursors belong to the old order
+                  // A new sort starts again at page 1: old cursors belong to the old order.
+                  // KEEP_SCROLL: the list re-orders under the visitor's eyes, the page does not jump.
+                  setParams(p, KEEP_SCROLL);
                 }}
               >
                 {SORTS.map((s) => <option key={s.key} value={s.key}>{s.label}</option>)}

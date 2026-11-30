@@ -1,16 +1,11 @@
-import { useState, type FormEvent } from "react";
 import { Link } from "react-router";
+import { useAuth } from "../auth/AuthContext";
 import { collections } from "../data/catalog";
 
 const YEAR = new Date().getFullYear();
 
 export default function Footer() {
-  const [subscribed, setSubscribed] = useState(false);
-
-  const onSubmit = (e: FormEvent) => {
-    e.preventDefault();
-    setSubscribed(true); // UI only for now
-  };
+  const { status } = useAuth();
 
   return (
     <footer className="footer">
@@ -18,17 +13,8 @@ export default function Footer() {
         <div className="footer__brand">
           <p className="wordmark wordmark--light">Scale Cart</p>
           <p>Leather jackets, shoes, watches, sunglasses and clothing, chosen to last.</p>
-          {subscribed ? (
-            <p className="footer__thanks">You're on the list. We'll email you when new pieces arrive.</p>
-          ) : (
-            <form className="footer__form" onSubmit={onSubmit}>
-              <label htmlFor="newsletter">Get new releases by email</label>
-              <div className="footer__form-row">
-                <input id="newsletter" className="input" type="email" required placeholder="you@example.com" autoComplete="email" />
-                <button className="btn btn--light" type="submit">Subscribe</button>
-              </div>
-            </form>
-          )}
+          {/* A newsletter form goes here once a signup endpoint exists. A form that only pretends
+              to subscribe tells people they're on a list they are not on. */}
         </div>
 
         <nav aria-label="Shop">
@@ -54,8 +40,14 @@ export default function Footer() {
           <h2 className="footer__title">Company</h2>
           <ul>
             <li><Link to="/pages/about">About us</Link></li>
-            <li><Link to="/account/login">Sign in</Link></li>
-            <li><Link to="/account/register">Create account</Link></li>
+            {status === "authed" ? (
+              <li><Link to="/account">My account and orders</Link></li>
+            ) : (
+              <>
+                <li><Link to="/account/login">Sign in</Link></li>
+                <li><Link to="/account/register">Create account</Link></li>
+              </>
+            )}
           </ul>
         </nav>
       </div>

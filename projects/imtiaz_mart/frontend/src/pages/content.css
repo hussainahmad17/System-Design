@@ -108,3 +108,35 @@
 .account__orders h2 { font-size: var(--fs-xl); }
 .account__actions { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 24px; }
 .account__all { border: 0; background: none; padding: 0; cursor: pointer; }
+
+/* ---------- Orders (account list + track result) ---------- */
+.account__subhead, .account__orders h2 { font-size: var(--fs-xl); }
+.order-list { list-style: none; margin: 0 0 12px; padding: 0; border-top: 1px solid var(--suede); }
+.order-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px 16px;
+  align-items: center;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--suede);
+}
+.order-row p { margin: 0; font-size: var(--fs-sm); }
+.order-row__num { font-weight: 500; font-size: var(--fs-base) !important; }
+.order-row .link { grid-column: 2; justify-self: end; font-size: var(--fs-sm); }
+.order-row .status { grid-column: 2; grid-row: 1; justify-self: end; }
+
+/* Status label: colour plus words, so it never relies on colour alone */
+.status {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--hide);
+  font-size: var(--fs-sm);
+  white-space: nowrap;
+}
+.status--delivered { background: #e7f0e9; color: var(--success); }
+.status--cancelled { background: #fbf1f1; color: var(--error); }
+
+.track__items { list-style: none; margin: 8px 0 0; padding: 0; font-size: var(--fs-sm); }
+.track__items li { display: flex; justify-content: space-between; gap: 16px; padding: 8px 0; border-bottom: 1px solid var(--suede); }
+.track__total { font-weight: 500; font-size: var(--fs-base); border-bottom: 0 !important; }

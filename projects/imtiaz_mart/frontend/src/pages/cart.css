@@ -31,3 +31,7 @@
 .summary__ship { margin-bottom: 20px; padding-bottom: 16px; border-bottom: 1px dashed var(--cognac); font-size: var(--fs-sm); }
 .summary__row { display: flex; justify-content: space-between; font-size: var(--fs-md); font-weight: 500; }
 .summary__continue { display: block; margin-top: 16px; text-align: center; font-size: var(--fs-sm); }
+
+.cart__undo { display: flex; gap: 8px; align-items: baseline; margin: 16px 0 0; max-width: 560px; text-align: left; }
+.empty .cart__undo { margin: 0 auto 24px; }
+.cart__undo-btn { border: 0; background: none; padding: 0; cursor: pointer; font-weight: 500; }

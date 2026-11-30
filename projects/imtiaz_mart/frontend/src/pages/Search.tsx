@@ -10,6 +10,7 @@ import "../components/product-card.css";
 import "../components/search-panel.css";
 import "./collection.css";
 import "./search.css";
+import { KEEP_SCROLL, scrollToStart } from "../lib/scroll";
 
 const PAGE_SIZE = 10;
 
@@ -51,15 +52,15 @@ export default function Search() {
   const error = loading ? undefined : result?.error;
   const data = result?.data && result.key.startsWith(`${q}|`) ? result.data : undefined;
 
-  const setQuery = (next: Record<string, string | undefined>) => {
+  const setQuery = (next: Record<string, string | undefined>, toListTop = false) => {
     const p = new URLSearchParams({ q });
     if (category) p.set("category", category);
     for (const [k, v] of Object.entries(next)) {
       if (v) p.set(k, v);
       else p.delete(k);
     }
-    setParams(p);
-    listTop.current?.scrollIntoView({ block: "start" });
+    setParams(p, KEEP_SCROLL);
+    if (toListTop) scrollToStart(listTop.current); // paging only; a filter leaves the page where it is
   };
 
   const onSubmit = (e: FormEvent<HTMLFormElement>) => {
@@ -149,8 +150,8 @@ export default function Search() {
               hasPrev={!!data.page.prevCursor}
               hasNext={!!data.page.nextCursor}
               disabled={loading}
-              onPrev={() => setQuery({ before: data.page.prevCursor!, after: undefined, p: pageNo > 2 ? String(pageNo - 1) : undefined })}
-              onNext={() => setQuery({ after: data.page.nextCursor!, before: undefined, p: String(pageNo + 1) })}
+              onPrev={() => setQuery({ before: data.page.prevCursor!, after: undefined, p: pageNo > 2 ? String(pageNo - 1) : undefined }, true)}
+              onNext={() => setQuery({ after: data.page.nextCursor!, before: undefined, p: String(pageNo + 1) }, true)}
             />
           )}
         </>
