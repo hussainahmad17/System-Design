@@ -14,9 +14,20 @@
   background: var(--espresso);
   color: var(--white);
   cursor: pointer;
-  box-shadow: 0 6px 20px rgba(43, 27, 21, 0.28);
+  box-shadow: var(--shadow-md);
+  transition: background-color var(--dur) var(--ease), transform var(--dur) var(--ease);
 }
-.chat-fab:hover { background: var(--oxblood); }
+.chat-fab:hover { background: var(--oxblood); transform: translateY(-2px); }
+.chat-fab:active { transform: none; }
+/* Stitched ring on the button, the same seam as the logo */
+.chat-fab::after {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border: 1px dashed rgba(200, 138, 78, 0.8);
+  border-radius: 50%;
+  pointer-events: none;
+}
 
 .chat {
   position: fixed;
@@ -28,9 +39,10 @@
   width: min(380px, calc(100vw - 2 * var(--gutter)));
   height: min(540px, calc(100vh - 120px));
   background: var(--white);
-  border: 1px solid var(--suede);
+  border: 1px solid var(--line);
   border-radius: var(--radius);
-  box-shadow: 0 12px 32px rgba(43, 27, 21, 0.18);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
 }
 .chat[hidden] { display: none; }
 @media (prefers-reduced-motion: no-preference) {
@@ -43,8 +55,11 @@
   align-items: center;
   justify-content: space-between;
   padding: 12px 8px 12px 16px;
-  border-bottom: 1px solid var(--suede);
+  background: var(--espresso);
+  color: var(--white);
 }
+.chat__head .chat__close { color: var(--white); border-radius: 50%; }
+.chat__head .chat__close:hover { background: rgba(255, 255, 255, 0.12); }
 .chat__title { margin: 0; font-size: var(--fs-lg); }
 .chat__close {
   display: grid;

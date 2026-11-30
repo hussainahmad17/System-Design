@@ -94,7 +94,7 @@ export default function TrackOrder() {
 
       <section className="container section track">
         {status === "guest" ? (
-          <div className="callout">
+          <div className="stitched track__gate">
             <p>Sign in to track your order. We show orders only to the account that placed them.</p>
             <Link to="/account/login" state={{ from: location.pathname + location.search }} className="btn btn--primary">
               Sign in to track

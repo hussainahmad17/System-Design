@@ -29,7 +29,9 @@
   font-family: var(--font-display);
   font-size: var(--fs-base);
 }
-.callout { margin-top: 40px; padding: 20px 24px; background: var(--hide); }
+.callout { margin-top: 40px; padding: 20px 24px; background: var(--surface-2); border-left: 3px solid var(--stitch); }
+.track__gate { align-self: start; }
+.track__gate .btn { margin-top: 8px; }
 
 .stats { display: grid; gap: 32px; }
 .stats__num { font-family: var(--font-display); font-size: var(--fs-2xl); margin: 0; }
@@ -106,6 +108,8 @@
 .account__details dt { font-size: var(--fs-sm); color: var(--muted); }
 .account__details dd { margin: 2px 0 0; font-size: var(--fs-md); }
 .account__orders h2 { font-size: var(--fs-xl); }
+.account > div:not(.account__actions) { padding: 28px; background: var(--surface); border: 1px solid var(--line); }
+.account__actions { padding-top: 8px; }
 .account__actions { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 24px; }
 .account__all { border: 0; background: none; padding: 0; cursor: pointer; }
 
@@ -134,8 +138,10 @@
   font-size: var(--fs-sm);
   white-space: nowrap;
 }
-.status--delivered { background: #e7f0e9; color: var(--success); }
-.status--cancelled { background: #fbf1f1; color: var(--error); }
+.status--placed { background: var(--surface-2); color: var(--espresso); }
+.status--shipped { background: #f6ece1; color: var(--cognac-text); }
+.status--delivered { background: var(--success-bg); color: var(--success); }
+.status--cancelled { background: var(--error-bg); color: var(--error); }
 
 .track__items { list-style: none; margin: 8px 0 0; padding: 0; font-size: var(--fs-sm); }
 .track__items li { display: flex; justify-content: space-between; gap: 16px; padding: 8px 0; border-bottom: 1px solid var(--suede); }

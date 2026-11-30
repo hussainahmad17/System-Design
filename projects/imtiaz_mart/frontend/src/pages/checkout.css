@@ -6,7 +6,7 @@
 .checkout__form { padding: 32px var(--gutter) 64px; display: grid; gap: 40px; }
 .checkout__form h2 { font-family: var(--font-body); font-size: var(--fs-lg); font-weight: 500; }
 .checkout__head { display: flex; justify-content: space-between; align-items: baseline; }
-.checkout__summary { background: var(--hide); border-bottom: 1px solid var(--suede); padding: 20px var(--gutter); }
+.checkout__summary { background: var(--surface-2); border-bottom: 1px solid var(--line); padding: 20px var(--gutter); }
 
 @media (min-width: 1000px) {
   .checkout {
@@ -39,7 +39,7 @@
 }
 .summary-toggle summary::-webkit-details-marker { display: none; }
 
-.options { border: 1px solid var(--suede); border-radius: var(--radius); padding: 0; margin: 0; }
+.options { border: 1px solid var(--line); border-radius: var(--radius); padding: 0; margin: 0; background: var(--surface); }
 .option {
   display: grid;
   grid-template-columns: auto 1fr auto;
@@ -47,7 +47,11 @@
   align-items: center;
   padding: 16px;
   cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease);
 }
+.option:hover { background: var(--bg); }
+/* The chosen option gets an ink edge, so the choice reads at a glance */
+.option:has(input:checked) { box-shadow: inset 3px 0 0 var(--oxblood); background: var(--bg); }
 .option + .option { border-top: 1px solid var(--suede); }
 .option input { accent-color: var(--oxblood); width: 18px; height: 18px; }
 
@@ -77,6 +81,6 @@
 
 /* Guest step: sign in before the address form */
 .checkout__title { font-size: var(--fs-2xl); margin: 0; }
-.checkout__gate { display: grid; gap: 12px; padding: 28px; border: 1px solid var(--suede); }
+.checkout__gate { display: grid; gap: 12px; padding: 36px 32px; }
 .checkout__gate h2 { margin: 0; }
 .checkout__gate p { margin: 0 0 8px; }

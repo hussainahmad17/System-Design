@@ -25,11 +25,12 @@ export default function Home() {
       <section className="hero">
         <Img id="1760533091973-1262bf57d244" alt="A rack of leather jackets in cognac, chestnut, black and suede" ratio={0.6} priority className="hero__img" />
         <div className="hero__content container">
+          <span className="eyebrow hero__eyebrow">Leather, made to last</span>
           <h1 className="hero__title">Made to be worn for years, not seasons</h1>
           <p className="hero__text">Leather jackets, shoes, watches, sunglasses and clothing, chosen for how well they last.</p>
           <div className="hero__ctas">
             <Link to="/collections/leather-jackets" className="btn btn--light">Shop leather</Link>
-            <Link to="/collections/best-sellers" className="btn btn--light">Shop best sellers</Link>
+            <Link to="/collections/best-sellers" className="btn btn--ghost-light">Shop best sellers</Link>
           </div>
         </div>
       </section>

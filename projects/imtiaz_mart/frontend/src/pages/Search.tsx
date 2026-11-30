@@ -92,6 +92,7 @@ export default function Search() {
 
       {!valid ? (
         <div className="search-empty">
+          <span className="eyebrow">Search</span>
           <h1>Search the store</h1>
           <p className="lede">Type at least 2 characters, or try one of these:</p>
           <div className="chips">{POPULAR_SEARCHES.map((s) => <Link key={s} className="chip" to={searchHref(s)}>{s}</Link>)}</div>
@@ -129,7 +130,7 @@ export default function Search() {
               )}
             </div>
           ) : data && data.items.length === 0 && !loading ? (
-            <div className="search-empty">
+            <div className="search-empty stitched">
               <p className="lede">
                 No products match “{q}”{category ? ` in ${categories.find((c) => c.handle === category)?.title}` : ""}.
               </p>

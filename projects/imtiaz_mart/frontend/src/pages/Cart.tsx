@@ -35,11 +35,14 @@ export default function Cart() {
     return (
       <section className="container section empty">
         {undo}
-        <h1>Your cart is empty</h1>
-        <p className="lede">Find a jacket you'll wear for the next twenty years.</p>
-        <div className="empty__ctas">
-          <Link to="/collections/best-sellers" className="btn btn--primary">Shop best sellers</Link>
-          <Link to="/collections/leather-jackets" className="btn btn--outline">Shop leather jackets</Link>
+        <div className="stitched panel-center">
+          <span className="eyebrow">Your cart</span>
+          <h1>Your cart is empty</h1>
+          <p className="lede">Find a jacket you'll wear for the next twenty years.</p>
+          <div className="empty__ctas">
+            <Link to="/collections/best-sellers" className="btn btn--primary">Shop best sellers</Link>
+            <Link to="/collections/leather-jackets" className="btn btn--outline">Shop leather jackets</Link>
+          </div>
         </div>
       </section>
     );

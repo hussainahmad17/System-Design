@@ -1,12 +1,16 @@
 .search-panel { position: fixed; inset: 0; z-index: 70; }
 .search-panel__scrim { position: absolute; inset: 0; background: rgba(43, 27, 21, 0.45); }
+@media (prefers-reduced-motion: no-preference) {
+  .search-panel__scrim { animation: scrim-in var(--dur) var(--ease); }
+  @keyframes scrim-in { from { opacity: 0; } }
+}
 .search-panel__sheet {
   position: relative;
-  background: var(--white);
+  background: var(--bg);
   max-height: 100vh;
   overflow-y: auto;
   padding-bottom: 28px;
-  box-shadow: 0 12px 32px rgba(43, 27, 21, 0.18);
+  box-shadow: var(--shadow-lg);
 }
 @media (prefers-reduced-motion: no-preference) {
   .search-panel__sheet { animation: sheet-in 0.22s var(--ease); }
@@ -44,10 +48,11 @@
   padding: 0 16px;
   border: 1px solid var(--suede);
   border-radius: 999px;
-  background: var(--white);
+  background: var(--surface);
   font-size: var(--fs-sm);
   text-decoration: none;
   cursor: pointer;
+  transition: border-color var(--dur-fast) var(--ease), background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
 }
 .chip:hover { border-color: var(--espresso); }
 .chip[aria-pressed="true"] { background: var(--espresso); border-color: var(--espresso); color: var(--white); }
@@ -63,8 +68,9 @@
   padding: 8px 10px;
   border-radius: var(--radius);
   cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease);
 }
-.suggestion[aria-selected="true"] { background: var(--hide); }
+.suggestion[aria-selected="true"] { background: var(--surface-2); }
 .suggestion--category, .suggestion--search { grid-template-columns: 1fr; }
 .suggestion--empty { cursor: default; font-size: var(--fs-sm); }
 .suggestion__img { width: 44px; height: 55px; object-fit: cover; background: var(--hide); }

@@ -35,8 +35,10 @@ export default function ProductCard({ product, priority = false }: { product: Pr
       <div className="card__body">
         <h3 className="card__name">{product.name}</h3>
         <p className="card__colour">{product.colour}</p>
-        <p className="card__price">
-          {product.compareAtCents && <s className="muted">{formatPrice(product.compareAtCents)}</s>} {formatPrice(product.priceCents)}
+        <p className={`card__price ${product.compareAtCents ? "card__price--sale" : ""}`}>
+          {product.compareAtCents && <s className="muted"><span className="visually-hidden">Was </span>{formatPrice(product.compareAtCents)}</s>}
+          {product.compareAtCents && <span className="visually-hidden">, now </span>}
+          {formatPrice(product.priceCents)}
         </p>
       </div>
 

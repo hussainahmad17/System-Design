@@ -33,12 +33,15 @@ export default function Checkout() {
     const { order } = phase;
     return (
       <section className="container section empty-checkout" role="status">
+        <div className="stitched panel-center">
+        <span className="eyebrow">Order confirmed</span>
         <h1>Thank you, your order is placed</h1>
         <p className="lede">Order <strong>{order.number}</strong>, total {formatPrice(order.totalCents)}, paid in cash on delivery.</p>
         <p className="muted">We'll send updates to {user?.email}. You can follow it any time from your account.</p>
         <div className="empty__ctas">
           <Link to={`/pages/track-order?order=${order.number}`} className="btn btn--primary">Track this order</Link>
           <Link to="/collections/best-sellers" className="btn btn--outline">Continue shopping</Link>
+        </div>
         </div>
       </section>
     );
@@ -47,9 +50,11 @@ export default function Checkout() {
   if (lines.length === 0) {
     return (
       <section className="container section empty-checkout">
-        <h1>Your cart is empty</h1>
-        <p className="lede">Add a jacket to your cart before you check out.</p>
-        <Link to="/collections/best-sellers" className="btn btn--primary">Shop best sellers</Link>
+        <div className="stitched panel-center">
+          <h1>Your cart is empty</h1>
+          <p className="lede">Add a jacket to your cart before you check out.</p>
+          <Link to="/collections/best-sellers" className="btn btn--primary">Shop best sellers</Link>
+        </div>
       </section>
     );
   }
@@ -91,7 +96,7 @@ export default function Checkout() {
   const guestStep = (
     <div className="checkout__form">
       <h1 className="checkout__title">Checkout</h1>
-      <section className="checkout__gate">
+      <section className="checkout__gate stitched">
         <h2>Sign in to check out</h2>
         <p className="muted">We ask for an account so you can track your order and see it in your order history. Your cart is saved.</p>
         <Link to="/account/login" state={from} className="btn btn--primary btn--block">Sign in</Link>

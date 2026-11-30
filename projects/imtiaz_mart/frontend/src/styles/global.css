@@ -9,7 +9,27 @@
   --white: #ffffff;
   --muted: #6e5f57;
   --error: #9b1c1c;
+  --error-bg: #fbf1f1;
   --success: #2f5d3a;
+  --success-bg: #e9f0ea;
+
+  /* Surfaces: warm paper page, white cards and fields, tinted panels */
+  --bg: #fbf9f6;
+  --surface: var(--white);
+  --surface-2: var(--hide);
+  --line: var(--suede);
+  --stitch: #c88a4e; /* the saddle-stitch thread colour, as in the logo (decoration only) */
+  --cognac-text: #8f5626; /* cognac dark enough for small text: 5.2:1 on panels */
+
+  /* Elevation: warm-tinted, soft. Used only on things that float (overlays, sticky panels). */
+  --shadow-sm: 0 1px 2px rgba(43, 27, 21, 0.06), 0 2px 8px rgba(43, 27, 21, 0.05);
+  --shadow-md: 0 4px 12px rgba(43, 27, 21, 0.08), 0 12px 32px rgba(43, 27, 21, 0.1);
+  --shadow-lg: 0 12px 24px rgba(43, 27, 21, 0.1), 0 24px 64px rgba(43, 27, 21, 0.16);
+
+  /* Motion: one duration scale, one easing curve */
+  --dur-fast: 0.15s;
+  --dur: 0.25s;
+  --dur-slow: 0.6s;
 
   --font-display: "Bodoni Moda", "Didot", Georgia, serif;
   --font-body: "Jost", "Futura", system-ui, sans-serif;
@@ -33,10 +53,11 @@
 
 /* ---------- Base ---------- */
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; accent-color: var(--oxblood); }
+::selection { background: rgba(200, 138, 78, 0.28); color: var(--espresso); }
 body {
   margin: 0;
-  background: var(--white);
+  background: var(--bg);
   color: var(--espresso);
   font-family: var(--font-body);
   font-size: var(--fs-base);
@@ -52,11 +73,16 @@ h1, h2, h3, h4 {
   line-height: 1.12;
   margin: 0 0 0.5em;
   letter-spacing: -0.01em;
+  font-optical-sizing: auto; /* Bodoni's opsz axis: finer hairlines at display sizes */
+  text-wrap: balance;        /* no single orphan word on the last line of a heading */
 }
 h1 { font-size: var(--fs-3xl); }
 h2 { font-size: var(--fs-2xl); }
 h3 { font-size: var(--fs-xl); }
-p { margin: 0 0 1em; max-width: 68ch; }
+p { margin: 0 0 1em; max-width: 68ch; text-wrap: pretty; }
+
+/* Prices and totals: equal-width digits, so columns of numbers line up */
+.price, .summary__row, .totals, .line__total, .mini-lines, .track__items, .card__price, .suggestion__price { font-variant-numeric: tabular-nums; }
 
 /* Saddle-stitch focus ring: the one motif reused across the store */
 :focus-visible {
@@ -79,7 +105,38 @@ p { margin: 0 0 1em; max-width: 68ch; }
   padding-inline: var(--gutter);
 }
 .section { padding-block: clamp(48px, 8vw, 96px); }
-.section--hide { background: var(--hide); }
+.section--hide { background: var(--surface-2); }
+
+/* Stitched panel: the brand's saddle-stitch seam framing a calm message.
+   Used for empty states, "not found", sign-in gates and the order confirmation. */
+.stitched {
+  position: relative;
+  padding: clamp(40px, 7vw, 72px) clamp(24px, 5vw, 56px);
+  background: var(--surface-2);
+}
+.stitched::after {
+  content: "";
+  position: absolute;
+  inset: 10px;
+  border: 1.5px dashed var(--stitch);
+  opacity: 0.7;
+  pointer-events: none;
+}
+.stitched > * { position: relative; z-index: 1; }
+.stitched > :last-child { margin-bottom: 0; }
+.panel-center { max-width: 640px; margin-inline: auto; text-align: center; }
+.panel-center p { margin-inline: auto; }
+/* A row of actions under an empty state or message: used by cart, checkout, 404 */
+.empty__ctas { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 24px; }
+.eyebrow {
+  display: block;
+  margin-bottom: 12px;
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--cognac-text);
+}
 .lede { font-size: var(--fs-md); color: var(--muted); }
 .muted { color: var(--muted); }
 
@@ -98,24 +155,37 @@ p { margin: 0 0 1em; max-width: 68ch; }
   letter-spacing: 0.02em;
   text-decoration: none;
   cursor: pointer;
-  transition: background-color 0.2s var(--ease), color 0.2s var(--ease), border-color 0.2s var(--ease);
+  transition:
+    background-color var(--dur) var(--ease),
+    color var(--dur) var(--ease),
+    border-color var(--dur) var(--ease),
+    box-shadow var(--dur) var(--ease),
+    transform var(--dur-fast) var(--ease);
 }
+/* Hover styles only apply to buttons you can actually press */
+.btn:not(:disabled):active { transform: translateY(1px); }
 .btn--primary { background: var(--oxblood); color: var(--white); }
-.btn--primary:hover { background: var(--oxblood-dark); }
+.btn--primary:not(:disabled):hover { background: var(--oxblood-dark); box-shadow: var(--shadow-sm); }
 .btn--outline { border-color: var(--espresso); background: transparent; }
-.btn--outline:hover { background: var(--espresso); color: var(--white); }
+.btn--outline:not(:disabled):hover { background: var(--espresso); color: var(--white); }
 .btn--light { background: var(--white); color: var(--espresso); }
-.btn--light:hover { background: var(--hide); }
+.btn--light:not(:disabled):hover { background: var(--hide); }
+/* Secondary action on dark photos: outline in light thread */
+.btn--ghost-light { border-color: rgba(255, 255, 255, 0.7); background: transparent; color: var(--white); }
+.btn--ghost-light:not(:disabled):hover { border-color: var(--white); background: rgba(255, 255, 255, 0.12); }
 .btn--block { width: 100%; }
-.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; }
 
 .link {
   text-decoration: underline;
   text-underline-offset: 4px;
   text-decoration-color: var(--suede);
   text-decoration-thickness: 1px;
+  transition: text-decoration-color var(--dur) var(--ease), color var(--dur) var(--ease);
 }
 .link:hover { text-decoration-color: var(--cognac); }
+button.link { border: 0; background: none; padding: 0; font: inherit; color: inherit; cursor: pointer; }
+button.link:disabled { opacity: 0.45; cursor: not-allowed; }
 
 /* ---------- Forms ---------- */
 .field { display: grid; gap: 6px; margin-bottom: 16px; }
@@ -124,12 +194,25 @@ p { margin: 0 0 1em; max-width: 68ch; }
   width: 100%;
   min-height: 48px;
   padding: 12px 14px;
-  border: 1px solid var(--suede);
+  border: 1px solid var(--line);
   border-radius: var(--radius);
-  background: var(--white);
+  background: var(--surface);
+  transition: border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
 }
+.input::placeholder, .textarea::placeholder { color: #7f6f64; }
 .textarea { min-height: 140px; resize: vertical; }
-.input:focus, .select:focus, .textarea:focus { border-color: var(--espresso); }
+.input:hover, .select:hover, .textarea:hover { border-color: #c4b6a8; }
+.input:focus, .select:focus, .textarea:focus { border-color: var(--espresso); box-shadow: 0 0 0 3px rgba(200, 138, 78, 0.16); }
+.input:disabled, .select:disabled { background: var(--surface-2); cursor: not-allowed; }
+/* One dropdown arrow on every browser, in the brand's ink colour */
+.select {
+  appearance: none;
+  padding-right: 40px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%232b1b15' stroke-width='1.5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  cursor: pointer;
+}
 .field-row { display: grid; gap: 16px; grid-template-columns: 1fr; }
 @media (min-width: 600px) { .field-row { grid-template-columns: 1fr 1fr; } }
 .form-note { font-size: var(--fs-sm); color: var(--muted); }
@@ -142,8 +225,17 @@ p { margin: 0 0 1em; max-width: 68ch; }
 
 /* ---------- Simple content pages (about, care, FAQ...) ---------- */
 .page-head {
+  position: relative;
   padding-block: clamp(40px, 7vw, 80px) clamp(24px, 4vw, 40px);
-  border-bottom: 1px solid var(--suede);
+}
+/* The seam under every content page title, lined up with the text (not the container edge) */
+.page-head::after {
+  content: "";
+  position: absolute;
+  left: var(--gutter);
+  right: var(--gutter);
+  bottom: 0;
+  border-bottom: 1.5px dashed var(--stitch);
 }
 .page-head p { color: var(--muted); font-size: var(--fs-md); }
 .prose { max-width: 720px; }
@@ -163,7 +255,7 @@ p { margin: 0 0 1em; max-width: 68ch; }
   margin-bottom: 20px;
   padding: 12px 16px;
   border-left: 3px solid var(--error);
-  background: #fbf1f1;
+  background: var(--error-bg);
   color: var(--error);
   font-size: var(--fs-sm);
 }

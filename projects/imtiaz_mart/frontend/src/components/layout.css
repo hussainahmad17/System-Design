@@ -24,9 +24,9 @@
   position: sticky;
   top: 0;
   z-index: 40;
-  background: rgba(255, 255, 255, 0.96);
-  backdrop-filter: blur(8px);
-  border-bottom: 1px solid var(--suede);
+  background: rgba(251, 249, 246, 0.94);
+  backdrop-filter: saturate(1.4) blur(10px);
+  border-bottom: 1px solid var(--line);
 }
 .header__inner {
   display: grid;
@@ -54,7 +54,11 @@
   padding-block: 6px;
   text-decoration: none;
   font-size: var(--fs-base);
+  letter-spacing: 0.01em;
+  color: var(--muted);
+  transition: color var(--dur) var(--ease);
 }
+.nav-link:hover, .nav-link.active { color: var(--espresso); }
 .nav-link::after {
   content: "";
   position: absolute;
@@ -62,7 +66,7 @@
   border-bottom: 1px dashed var(--cognac);
   transform: scaleX(0);
   transform-origin: left;
-  transition: transform 0.25s var(--ease);
+  transition: transform var(--dur) var(--ease);
 }
 .nav-link:hover::after, .nav-link.active::after { transform: scaleX(1); }
 
@@ -72,10 +76,13 @@
   width: 44px;
   height: 44px;
   border: 0;
+  border-radius: 50%;
   background: none;
   cursor: pointer;
   text-decoration: none;
+  transition: background-color var(--dur) var(--ease);
 }
+.icon-btn:hover { background: rgba(43, 27, 21, 0.06); }
 .cart-btn { position: relative; }
 .cart-count {
   position: absolute;
@@ -88,8 +95,10 @@
   background: var(--oxblood);
   color: var(--white);
   font-size: 11px;
+  font-weight: 500;
   line-height: 18px;
   text-align: center;
+  box-shadow: 0 0 0 2px var(--bg); /* a thin ring separates the badge from the bag icon */
 }
 
 @media (min-width: 1024px) {
@@ -112,13 +121,13 @@
   inset: 0 auto 0 0;
   width: min(360px, 88vw);
   padding: 72px 28px 32px;
-  background: var(--white);
+  background: var(--bg);
   overflow-y: auto;
   transform: translateX(-100%);
   transition: transform 0.3s var(--ease);
 }
 .drawer.is-open .drawer__scrim { opacity: 1; }
-.drawer.is-open .drawer__panel { transform: none; }
+.drawer.is-open .drawer__panel { transform: none; box-shadow: var(--shadow-lg); } /* shadow only when open: off-screen it would bleed onto the page edge */
 .drawer__close { position: absolute; top: 14px; right: 14px; }
 .drawer ul { list-style: none; margin: 0; padding: 0; }
 .drawer__primary a {
@@ -127,9 +136,13 @@
   font-family: var(--font-display);
   font-size: var(--fs-xl);
   text-decoration: none;
+  transition: color var(--dur) var(--ease), padding-left var(--dur) var(--ease);
 }
+.drawer__primary a:hover { color: var(--oxblood); padding-left: 6px; }
+.drawer__primary li + li { border-top: 1px solid var(--line); }
 .drawer__secondary { margin-top: 24px !important; padding-top: 24px !important; border-top: 1px solid var(--suede) !important; }
-.drawer__secondary a { display: block; padding: 8px 0; color: var(--muted); text-decoration: none; }
+.drawer__secondary a { display: block; padding: 8px 0; color: var(--muted); text-decoration: none; transition: color var(--dur) var(--ease); }
+.drawer__secondary a:hover { color: var(--espresso); }
 
 /* ---------- Footer ---------- */
 .footer {
@@ -138,12 +151,23 @@
   background: var(--espresso);
   color: var(--suede);
 }
-.footer a { text-decoration: none; }
+.footer a { text-decoration: none; transition: color var(--dur) var(--ease); }
 .footer a:hover { color: var(--white); }
+/* The brand seam, once more: a stitched line across the top of the footer */
+.footer { position: relative; }
+.footer::before {
+  content: "";
+  position: absolute;
+  top: 10px;
+  left: var(--gutter);
+  right: var(--gutter);
+  border-top: 1.5px dashed rgba(200, 138, 78, 0.5);
+}
 .footer__grid { display: grid; gap: 40px; grid-template-columns: 1fr 1fr; }
 .footer__brand { grid-column: 1 / -1; }
 .footer__brand > p { max-width: 40ch; }
-.footer__title { font-family: var(--font-body); font-size: var(--fs-base); font-weight: 500; color: var(--white); margin-bottom: 12px; }
+.footer__brand .wordmark { margin-bottom: 12px; font-size: var(--fs-xl); }
+.footer__title { font-family: var(--font-body); font-size: var(--fs-sm); font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--white); margin-bottom: 16px; }
 .footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
 .footer__form { margin-top: 24px; max-width: 440px; }
 .footer__form label { display: block; margin-bottom: 8px; color: var(--white); }
@@ -168,7 +192,7 @@
 }
 
 /* ---------- Checkout header ---------- */
-.checkout-header { border-bottom: 1px solid var(--suede); }
+.checkout-header { border-bottom: 1px solid var(--line); background: var(--bg); }
 .checkout-header__inner { display: flex; justify-content: space-between; align-items: center; height: var(--header-h); }
 
 .page-loading { min-height: 70vh; }
