@@ -21,9 +21,10 @@ export interface RequestOptions {
   signal?: AbortSignal; // lets a page cancel a request it no longer needs
   headers?: Record<string, string>;
   timeoutMs?: number; // for the few endpoints that are slow by nature (the support chat waits on an LLM)
+  as?: "json" | "blob"; // "blob" for files (invoice PDF). Errors are still read as JSON.
 }
 
-export async function request<T>(path: string, { method = "GET", body, token, signal, headers, timeoutMs = TIMEOUT_MS }: RequestOptions = {}): Promise<T> {
+export async function request<T>(path: string, { method = "GET", body, token, signal, headers, timeoutMs = TIMEOUT_MS, as = "json" }: RequestOptions = {}): Promise<T> {
   const timeout = AbortSignal.timeout(timeoutMs);
   let res: Response;
   try {
@@ -49,6 +50,7 @@ export async function request<T>(path: string, { method = "GET", body, token, si
   }
 
   if (res.status === 204) return undefined as T;
+  if (res.ok && as === "blob") return (await res.blob()) as T;
   const data = await res.json().catch(() => null);
   if (!res.ok) {
     const e = data?.error;

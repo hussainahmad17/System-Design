@@ -20,6 +20,23 @@ export interface Order {
   shippingCents: number;
   totalCents: number;
   shipping: { method: ShippingMethod; city: string; country: string };
+  invoiceReady?: boolean; // the background worker made the PDF (usually seconds after the order)
+}
+
+/**
+ * Downloads the order's invoice PDF. A plain <a href> can't send the login token,
+ * so we fetch the file with the token, then hand it to the browser as a download.
+ */
+export async function downloadInvoice(number: string) {
+  const pdf = await authed<Blob>(`/orders/${encodeURIComponent(number)}/invoice`, { as: "blob", timeoutMs: 20_000 });
+  const url = URL.createObjectURL(pdf);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `invoice-${number}.pdf`;
+  document.body.append(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 10_000); // free the memory once the browser has the file
 }
 
 /** The signed-in user's 10 newest orders. */

@@ -126,7 +126,10 @@
 }
 .order-row p { margin: 0; font-size: var(--fs-sm); }
 .order-row__num { font-weight: 500; font-size: var(--fs-base) !important; }
-.order-row .link { grid-column: 2; justify-self: end; font-size: var(--fs-sm); }
+.order-row__actions { grid-column: 2; justify-self: end; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px 16px; font-size: var(--fs-sm); }
+.invoice-btn { display: inline-flex; flex-direction: column; align-items: flex-end; gap: 2px; font-size: var(--fs-sm); }
+.track__invoice { margin: 16px 0 0; }
+.track__invoice .invoice-btn { align-items: flex-start; }
 .order-row .status { grid-column: 2; grid-row: 1; justify-self: end; }
 
 /* Status label: colour plus words, so it never relies on colour alone */

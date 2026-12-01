@@ -1,6 +1,7 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { Link, useLocation, useSearchParams } from "react-router";
 import { useAuth } from "../auth/AuthContext";
+import { InvoiceButton } from "../components/InvoiceButton";
 import { formatPrice } from "../data/catalog";
 import { fetchMyOrder, formatOrderDate, normalizeOrderNumber, STATUS_LABEL, type Order } from "../data/orders";
 import { ApiError } from "../lib/http";
@@ -42,6 +43,7 @@ function OrderResult({ order }: { order: Order }) {
         ))}
         <li className="track__total"><span>Total, cash on delivery</span><span>{formatPrice(order.totalCents)}</span></li>
       </ul>
+      <p className="track__invoice"><InvoiceButton order={order} /></p>
     </div>
   );
 }

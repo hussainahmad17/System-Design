@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, Navigate, useLocation } from "react-router";
 import { useAuth } from "../auth/AuthContext";
+import { InvoiceButton } from "../components/InvoiceButton";
 import { fetchMyOrders, formatOrderDate, STATUS_LABEL, type Order } from "../data/orders";
 import { formatPrice } from "../data/catalog";
 import { ApiError } from "../lib/http";
@@ -56,7 +57,10 @@ function Orders() {
                 </p>
               </div>
               <span className={`status status--${o.status}`}>{STATUS_LABEL[o.status]}</span>
-              <Link to={`/pages/track-order?order=${o.number}`} className="link">Details</Link>
+              <div className="order-row__actions">
+                <InvoiceButton order={o} />
+                <Link to={`/pages/track-order?order=${o.number}`} className="link">Details</Link>
+              </div>
             </li>
           );
         })}
