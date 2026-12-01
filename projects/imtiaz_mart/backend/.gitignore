@@ -2,3 +2,6 @@ node_modules/
 .env
 .env.*
 !.env.example
+
+# Invoice PDFs written by the worker (INVOICE_DIR)
+storage/

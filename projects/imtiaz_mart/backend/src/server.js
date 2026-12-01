@@ -6,6 +6,7 @@ import { warmUpIdentityIndex } from "./modules/auth/identityIndex.js";
 import { closeSupportMcp } from "./modules/chat/mcpClient.js";
 import { Order } from "./modules/orders/order.model.js";
 import { Product } from "./modules/products/product.model.js";
+import { closeQueues, connectQueues } from "./queue/queues.js";
 import { User } from "./modules/users/user.model.js";
 
 // Startup order matters:
@@ -14,7 +15,7 @@ import { User } from "./modules/users/user.model.js";
 // 3. load the bloom filters (an empty filter would say "free" for taken emails)
 // 4. only then accept traffic
 async function start() {
-  await Promise.all([connectMongo(), connectRedis()]); // Redis failing is not fatal
+  await Promise.all([connectMongo(), connectRedis(), connectQueues()]); // either Redis failing is not fatal
   // Order's unique index must exist BEFORE the first order: it's the idempotency race guard
   await Promise.all([User.createIndexes(), Product.createIndexes(), Order.createIndexes()]);
   await warmUpIdentityIndex();
@@ -31,7 +32,7 @@ async function start() {
     console.log(`${signal} received, shutting down`);
     server.close(async () => {
       // closeSupportMcp: stop the chatbot's MCP server (a child process), if one was started
-      await Promise.all([disconnectMongo(), disconnectRedis(), closeSupportMcp()]);
+      await Promise.all([disconnectMongo(), disconnectRedis(), closeQueues(), closeSupportMcp()]);
       process.exit(0);
     });
     setTimeout(() => process.exit(1), 10_000).unref(); // give up after 10 s

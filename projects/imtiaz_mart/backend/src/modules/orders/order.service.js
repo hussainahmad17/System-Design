@@ -1,5 +1,6 @@
 import mongoose from "mongoose";
 import { HttpError } from "../../lib/httpError.js";
+import { enqueueOrderFollowUps } from "../../queue/queues.js";
 import { Product } from "../products/product.model.js";
 import { Order, orderNumber, toPublicOrder } from "./order.model.js";
 
@@ -25,9 +26,24 @@ export async function listOrdersForUser(userId, limit = 5) {
  * We read the user's recent orders (indexed, bounded) and compare in memory instead.
  */
 export async function getOrderForUser(userId, number) {
-  const rows = await Order.find({ userId }).sort({ createdAt: -1 }).limit(NUMBER_LOOKUP_WINDOW).lean();
-  const match = rows.find((o) => orderNumber(o._id) === number);
+  const match = await findUserOrderByNumber(userId, number);
   return match ? toPublicOrder(match) : null;
+}
+
+/**
+ * The invoice file (relative to INVOICE_DIR) for one of the user's orders.
+ * @returns {Promise<{found: boolean, file?: string}>} found=false: no such order for this user
+ */
+export async function getInvoiceFileForUser(userId, number) {
+  const match = await findUserOrderByNumber(userId, number, "_id invoice.file");
+  return match ? { found: true, file: match.invoice?.file } : { found: false };
+}
+
+async function findUserOrderByNumber(userId, number, fields) {
+  let q = Order.find({ userId }).sort({ createdAt: -1 }).limit(NUMBER_LOOKUP_WINDOW);
+  if (fields) q = q.select(fields);
+  const rows = await q.lean();
+  return rows.find((o) => orderNumber(o._id) === number) ?? null;
 }
 
 // Shipping rules live on the server. The client shows the same numbers, but never decides them.
@@ -71,6 +87,11 @@ export async function placeOrder({ userId, idempotencyKey, items, shippingMethod
     await session.withTransaction(async () => {
       created = await runOrderTransaction(session, { userId, idempotencyKey, items, shippingMethod, address });
     }, TXN_OPTIONS);
+    // Only now is the order committed. Jobs are added HERE, never inside the transaction:
+    // the callback can run twice on a write conflict, or abort, and an aborted order must not
+    // get an email. Not awaited: the customer's response doesn't wait for Redis.
+    // enqueueOrderFollowUps never throws; if it fails, the worker's sweep adds the jobs later.
+    void enqueueOrderFollowUps(created._id);
     return { order: toPublicOrder(created), replayed: false };
   } catch (err) {
     // Two identical requests raced past the check above: the unique index let only one insert.

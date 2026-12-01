@@ -12,6 +12,7 @@ import { chatRouter } from "./modules/chat/chat.routes.js";
 import { orderRouter } from "./modules/orders/order.routes.js";
 import { productRouter } from "./modules/products/product.routes.js";
 import { searchRouter } from "./modules/search/search.routes.js";
+import { queueState } from "./queue/queues.js";
 
 export function createApp() {
   const app = express();
@@ -28,7 +29,7 @@ export function createApp() {
 
   app.get("/health", (_req, res) => {
     // port + pid: shows WHICH of the API processes answered (useful behind the load balancer)
-    res.json({ status: "ok", port: env.PORT, pid: process.pid, db: mongoState(), cache: cacheStats(), identityIndex: identityIndexStats() });
+    res.json({ status: "ok", port: env.PORT, pid: process.pid, db: mongoState(), cache: cacheStats(), queue: queueState(), identityIndex: identityIndexStats() });
   });
 
   // Versioned REST API: /api/v2 can change shapes later without breaking old clients

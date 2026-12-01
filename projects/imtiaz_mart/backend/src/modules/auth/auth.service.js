@@ -1,6 +1,7 @@
 import { cached, invalidate } from "../../lib/cache.js";
 import { HttpError } from "../../lib/httpError.js";
 import { burnPasswordCheck, hashPassword, verifyPassword } from "../../lib/password.js";
+import { enqueueWelcomeEmail } from "../../queue/queues.js";
 import { signAccessToken, signRefreshToken, verifyRefreshToken } from "../../lib/tokens.js";
 import { PUBLIC_FIELDS, toPublicUser, User } from "../users/user.model.js";
 import { identityExists, rememberIdentity } from "./identityIndex.js";
@@ -43,6 +44,8 @@ export async function register(input) {
   }
 
   rememberIdentity(user);
+  // Background job, not awaited: sign-up doesn't wait for the email. Never throws.
+  void enqueueWelcomeEmail(user._id);
   return { user: toPublicUser(user), ...issueTokens(user) };
 }
 

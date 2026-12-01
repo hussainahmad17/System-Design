@@ -30,6 +30,23 @@ const schema = z.object({
   BLOOM_EXPECTED_ITEMS: z.coerce.number().int().positive().default(1_000_000),
   BLOOM_FALSE_POSITIVE_RATE: z.coerce.number().gt(0).lt(1).default(0.01),
 
+  // Background jobs (BullMQ). A SEPARATE Redis from REDIS_URL: the cache Redis may evict keys
+  // under memory pressure, and an evicted job is a lost email. This one must run with
+  // maxmemory-policy noeviction (the worker refuses to start in production otherwise).
+  // Optional for the API: without it, orders and sign-ups still work, they just send nothing.
+  QUEUE_REDIS_URL: z.string().regex(/^rediss?:\/\//, "QUEUE_REDIS_URL must start with redis:// or rediss://").optional(),
+
+  // Email (Resend). Without the key the worker leaves email jobs waiting in the queue (not lost).
+  RESEND_API_KEY: z.string().startsWith("re_", "RESEND_API_KEY should start with re_").optional(),
+  // Must be on a domain you verified in Resend. onboarding@resend.dev only delivers to your own address.
+  MAIL_FROM: z.string().min(3).default("Scale Cart <onboarding@resend.dev>"),
+  // Resend's API limit per second for your account; the worker never sends faster than this
+  MAIL_RATE_PER_SECOND: z.coerce.number().int().min(1).max(100).default(2),
+  // The store's public address, for links inside emails
+  APP_URL: z.url().default("http://localhost:5173"),
+  // Where the worker writes invoice PDFs (relative to the backend folder, or absolute)
+  INVOICE_DIR: z.string().min(1).default("storage/invoices"),
+
   // Support chatbot. Optional: without the key the store runs normally and /chat answers 501.
   OPENAI_API_KEY: z.string().min(20, "OPENAI_API_KEY looks too short").optional(),
   // Which LLM answers. Must support function calling on OpenAI's Responses API.

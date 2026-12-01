@@ -39,4 +39,16 @@ for port in "${PORTS[@]}"; do
   done
 done
 
+echo "==> Restart background worker"
+# The invoice folder must exist: the worker's systemd unit allows writes only there.
+sudo install -d -o scalecart -g scalecart "$APP/backend/storage/invoices"
+# Graceful: running jobs finish first (up to 30 s). Jobs added meanwhile just wait in Redis.
+sudo systemctl restart scalecart-worker
+sleep 3
+if ! systemctl is-active --quiet scalecart-worker; then
+  echo "    Worker is NOT running. Logs: journalctl -u scalecart-worker -n 50"
+  exit 1
+fi
+echo "    worker running"
+
 echo "==> Done"

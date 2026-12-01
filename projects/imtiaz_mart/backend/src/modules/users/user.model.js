@@ -14,6 +14,8 @@ const userSchema = new mongoose.Schema(
     role: { type: String, enum: ["customer", "admin"], default: "customer" },
     // Bumped on "log out everywhere"; refresh tokens with an older version are rejected
     tokenVersion: { type: Number, default: 0, select: false },
+    // Set by the background worker once the welcome email went out (so a retry never sends two)
+    welcomeEmailSentAt: Date,
   },
   {
     // _id is an ObjectId: it starts with a timestamp, so new users go at the end

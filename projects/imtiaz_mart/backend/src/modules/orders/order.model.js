@@ -41,6 +41,10 @@ const orderSchema = new mongoose.Schema(
       status: { type: String, enum: ["pending", "paid"], default: "pending" },
     },
     status: { type: String, enum: ["placed", "shipped", "delivered", "cancelled"], default: "placed" },
+    // Written by the background worker, never by the API. Missing = not done yet.
+    confirmationEmailSentAt: Date,
+    // file is relative to INVOICE_DIR, e.g. "2026-11/6650....pdf"
+    invoice: { file: String, bytes: Number, createdAt: Date },
   },
   { timestamps: true, versionKey: false },
 );
@@ -61,6 +65,9 @@ orderSchema.index({ userId: 1, idempotencyKey: 1 }, { unique: true, name: "uniq_
 // "This user's newest orders": equality field first (userId), then the sort field (createdAt).
 // MongoDB jumps to the user's entries and reads them already sorted: no scan, no in-memory sort.
 orderSchema.index({ userId: 1, createdAt: -1 }, { name: "user_recent" });
+// The worker's sweep: "orders from the last 24 h". A range on createdAt, so it reads only
+// that slice of the index instead of every order ever placed.
+orderSchema.index({ createdAt: 1 }, { name: "created" });
 
 export const Order = mongoose.model("Order", orderSchema);
 
@@ -77,6 +84,7 @@ export function toPublicOrder(o) {
     totalCents: o.totalCents,
     shipping: o.shipping,
     payment: o.payment,
+    invoiceReady: Boolean(o.invoice?.file),
     createdAt: o.createdAt,
   };
 }

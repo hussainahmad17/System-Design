@@ -3,7 +3,8 @@ import { z } from "zod";
 import { HttpError } from "../../lib/httpError.js";
 import { limiter } from "../../lib/rateLimit.js";
 import { requireAuth } from "../../middleware/requireAuth.js";
-import { getOrderForUser, listOrdersForUser, placeOrder } from "./order.service.js";
+import { resolveInvoicePath } from "../../lib/invoiceStore.js";
+import { getInvoiceFileForUser, getOrderForUser, listOrdersForUser, placeOrder } from "./order.service.js";
 
 // The client sends only WHAT it wants (product, size, qty). Never prices or totals:
 // those come from the database inside the transaction.
@@ -66,4 +67,21 @@ orderRouter.get("/:number", readLimit, requireAuth, async (req, res) => {
   // Same 404 for "does not exist" and "belongs to someone else": never confirm other people's orders
   if (!order) throw new HttpError(404, "ORDER_NOT_FOUND", `We couldn't find order ${number} on your account.`);
   res.json({ order });
+});
+
+// GET /api/v1/orders/SC-32833A06/invoice   the PDF the background worker made for this order
+orderRouter.get("/:number/invoice", readLimit, requireAuth, async (req, res) => {
+  const number = orderNumberSchema.parse(req.params.number);
+  const { found, file } = await getInvoiceFileForUser(req.auth.userId, number);
+  if (!found) throw new HttpError(404, "ORDER_NOT_FOUND", `We couldn't find order ${number} on your account.`);
+  // The worker usually finishes within seconds of the order; until then there is nothing to send
+  const notReady = () => new HttpError(404, "INVOICE_NOT_READY", "Your invoice is still being prepared. Try again in a minute.");
+  if (!file) throw notReady();
+
+  await new Promise((resolve, reject) => {
+    res.download(resolveInvoicePath(file), `invoice-${number}.pdf`, { headers: { "Cache-Control": "private, no-store" } }, (err) => {
+      if (!err || res.headersSent) return resolve(); // sent, or the client went away mid-download
+      reject(err.code === "ENOENT" ? notReady() : err); // in the DB but missing on disk
+    });
+  });
 });

@@ -1,0 +1,32 @@
+# The background job worker (emails, invoice PDFs). Separate from the 3 API processes,
+# so slow or CPU-heavy jobs never slow down customer requests.
+# Install: sudo cp scalecart-worker.service /etc/systemd/system/ && sudo systemctl daemon-reload
+#          sudo systemctl enable --now scalecart-worker
+[Unit]
+Description=Scale Cart background worker (BullMQ)
+After=network-online.target scalecart-redis-queue.service
+Wants=network-online.target scalecart-redis-queue.service
+
+[Service]
+Type=simple
+User=scalecart
+Group=scalecart
+WorkingDirectory=/opt/system-design/projects/imtiaz_mart/backend
+ExecStart=/usr/bin/node --env-file=.env src/worker.js
+# Crash -> restarted in 2 s. Jobs it was running are picked up again (BullMQ "stalled" check).
+Restart=always
+RestartSec=2
+# Graceful stop: worker.js waits up to 30 s for running jobs to finish
+KillSignal=SIGTERM
+TimeoutStopSec=40
+MemoryMax=400M
+
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+# ProtectSystem=strict makes everything read-only: allow writing invoices only
+ReadWritePaths=/opt/system-design/projects/imtiaz_mart/backend/storage
+
+[Install]
+WantedBy=multi-user.target

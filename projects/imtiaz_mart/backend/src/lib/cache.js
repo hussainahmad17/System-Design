@@ -38,12 +38,12 @@ function loadOnce(key, load, store) {
   return p;
 }
 
-export function withTimeout(promise) {
+export function withTimeout(promise, ms = COMMAND_TIMEOUT_MS, label = "redis") {
   let timer;
   return Promise.race([
     promise,
     new Promise((_, reject) => {
-      timer = setTimeout(() => reject(new Error("redis timeout")), COMMAND_TIMEOUT_MS);
+      timer = setTimeout(() => reject(new Error(`${label} timeout after ${ms} ms`)), ms);
     }),
   ]).finally(() => clearTimeout(timer));
 }
