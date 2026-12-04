@@ -47,7 +47,7 @@ Each row links to the code, so you can see the concept working in a real app.
 | **Full-text search** | MongoDB Atlas Search with autocomplete, typo tolerance and synonyms. | [search.service.js](projects/imtiaz_mart/backend/src/modules/search/search.service.js) |
 | **Secure auth** | Short-lived access token plus a refresh token in an httpOnly cookie, with revocation. | [tokens.js](projects/imtiaz_mart/backend/src/lib/tokens.js) |
 | **AI support chat (MCP)** | An LLM answers customer questions by calling tools on an MCP server, with time and round limits. | [chat.service.js](projects/imtiaz_mart/backend/src/modules/chat/chat.service.js), [mcp/](projects/imtiaz_mart/backend/mcp/) |
-| **Load testing** | Measured throughput and p95 / p99 latency on the live server to find the limits. | — |
+| **Load testing** | ~700 requests/second, 0 errors in 41,498 requests, load split evenly over 3 processes. | [Load test report](projects/imtiaz_mart/loadtest/REPORT.md) |
 
 ---
 

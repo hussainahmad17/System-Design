@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Scale Cart: Load Test Report</title><style>
+.viz-root{color-scheme:light;--surface-0:#f6f6f4;--surface-1:#ffffff;--border:#e4e4e0;--grid:#ececea;--text-primary:#191919;--text-secondary:#666666;--series-1:#257de0;--band:#257de014;--good:#008a17}
+@media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])) .viz-root{color-scheme:dark;--surface-0:#111111;--surface-1:#191919;--border:#2c2c2c;--grid:#262626;--text-primary:#efefef;--text-secondary:#9c9c9c;--series-1:#338ced;--band:#338ced1f;--good:#0aac23}}
+:root[data-theme="dark"] .viz-root{color-scheme:dark;--surface-0:#111111;--surface-1:#191919;--border:#2c2c2c;--grid:#262626;--text-primary:#efefef;--text-secondary:#9c9c9c;--series-1:#338ced;--band:#338ced1f;--good:#0aac23}
+*{box-sizing:border-box}
+body{margin:0}
+.viz-root{background:var(--surface-0);color:var(--text-primary);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh}
+.wrap{max-width:1040px;margin:0 auto;padding:40px 24px 64px}
+h1{font-size:28px;margin:0 0 4px;letter-spacing:-.01em}
+h2{font-size:18px;margin:36px 0 12px}
+.sub{color:var(--text-secondary);margin:0}
+.card{background:var(--surface-1);border:1px solid var(--border);border-radius:12px;padding:20px}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:24px}
+.tile .v{font-size:30px;font-weight:650;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.tile .l{color:var(--text-secondary);font-size:13px}
+.ok{display:inline-flex;align-items:center;gap:6px;color:var(--text-primary)}
+.ok::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--good)}
+.charts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.chart h3{margin:0 0 2px;font-size:15px}
+.chart p{margin:0 0 8px;color:var(--text-secondary);font-size:13px}
+svg text{fill:var(--text-secondary);font-size:12px;font-family:inherit}
+svg .lab{fill:var(--text-primary);font-weight:600}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{padding:8px 10px;text-align:right;border-bottom:1px solid var(--border)}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--text-secondary);font-weight:500;font-size:13px}
+tr.hl td{font-weight:650}
+ul{padding-left:20px;margin:0}li{margin:4px 0}
+.note{color:var(--text-secondary);font-size:13px}
+.tip{position:fixed;pointer-events:none;background:var(--surface-1);border:1px solid var(--border);border-radius:8px;padding:8px 10px;font-size:13px;box-shadow:0 4px 16px #0002;display:none;font-variant-numeric:tabular-nums}
+.hit{fill:transparent;cursor:default}
+a{color:var(--series-1)}
+@media (max-width:760px){.tiles{grid-template-columns:repeat(2,1fr)}.charts{grid-template-columns:1fr}}
+</style></head>
+<body class="viz-root"><div class="wrap">
+<h1>Scale Cart: Load Test Report</h1>
+<p class="sub">4 December 2026 · live production server · https://scalecart.duckdns.org</p>
+
+<div class="tiles">
+  <div class="card tile"><div class="v">698</div><div class="l">peak requests / second</div></div>
+  <div class="card tile"><div class="v">41,498</div><div class="l">requests sent</div></div>
+  <div class="card tile"><div class="v ok">0</div><div class="l">failed requests (0.00%)</div></div>
+  <div class="card tile"><div class="v">98.8%</div><div class="l">Redis cache hit rate</div></div>
+</div>
+
+<h2>Throughput and latency</h2>
+
+<div class="charts">
+  <div class="card chart"><h3>Throughput</h3><p>Requests per second. Doubles with load up to 400, then flattens.</p><svg id="thr" viewBox="0 0 480 260" width="100%" role="img"><line x1="52" x2="464" y1="220" y2="220" stroke="var(--grid)"/><text x="44" y="224" text-anchor="end">0</text><line x1="52" x2="464" y1="169" y2="169" stroke="var(--grid)"/><text x="44" y="173" text-anchor="end">200</text><line x1="52" x2="464" y1="118" y2="118" stroke="var(--grid)"/><text x="44" y="122" text-anchor="end">400</text><line x1="52" x2="464" y1="67" y2="67" stroke="var(--grid)"/><text x="44" y="71" text-anchor="end">600</text><line x1="52" x2="464" y1="16" y2="16" stroke="var(--grid)"/><text x="44" y="20" text-anchor="end">800</text><rect x="381.6" y="16" width="82.39999999999998" height="204" fill="var(--band)"/><text x="422.8" y="210" text-anchor="middle">knee</text><text x="52" y="238" text-anchor="middle">25</text><text x="134.4" y="238" text-anchor="middle">50</text><text x="216.8" y="238" text-anchor="middle">100</text><text x="299.2" y="238" text-anchor="middle">200</text><text x="381.6" y="238" text-anchor="middle">400</text><text x="464" y="238" text-anchor="middle">800</text><text x="258" y="256" text-anchor="middle">Concurrent connections</text><polyline points="52,209.188 134.4,197.0755 216.8,174.96699999999998 299.2,137.788 381.6,52.56700000000001 464,41.90799999999999" fill="none" stroke="var(--series-1)" stroke-width="2" stroke-linejoin="round"/><circle cx="52" cy="209.188" r="4" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="2"/><rect class="hit" data-tip="25 connections: 42 req/s" x="10.799999999999997" y="16" width="82.4" height="204"/><circle cx="134.4" cy="197.0755" r="4" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="2"/><rect class="hit" data-tip="50 connections: 90 req/s" x="93.2" y="16" width="82.4" height="204"/><circle cx="216.8" cy="174.96699999999998" r="4" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="2"/><rect class="hit" data-tip="100 connections: 177 req/s" x="175.60000000000002" y="16" width="82.4" height="204"/><circle cx="299.2" cy="137.788" r="4" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="2"/><rect class="hit" data-tip="200 connections: 322 req/s" x="258" y="16" width="82.4" height="204"/><circle cx="381.6" cy="52.56700000000001" r="4" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="2"/><text class="lab" x="373.6" y="42.56700000000001" text-anchor="end">657 req/s</text><rect class="hit" data-tip="400 connections: 657 req/s" x="340.40000000000003" y="16" width="82.4" height="204"/><circle cx="464" cy="41.90799999999999" r="4" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="2"/><text class="lab" x="456" y="31.907999999999987" text-anchor="end">698 req/s</text><rect class="hit" data-tip="800 connections: 698 req/s" x="422.8" y="16" width="82.4" height="204"/></svg></div>
+  <div class="card chart"><h3>p95 latency</h3><p>95% of requests were faster than this. Flat until the knee.</p><svg id="p95" viewBox="0 0 480 260" width="100%" role="img"><line x1="52" x2="464" y1="220" y2="220" stroke="var(--grid)"/><text x="44" y="224" text-anchor="end">0</text><line x1="52" x2="464" y1="161.71428571428572" y2="161.71428571428572" stroke="var(--grid)"/><text x="44" y="165.71428571428572" text-anchor="end">1,000</text><line x1="52" x2="464" y1="103.42857142857143" y2="103.42857142857143" stroke="var(--grid)"/><text x="44" y="107.42857142857143" text-anchor="end">2,000</text><line x1="52" x2="464" y1="45.14285714285714" y2="45.14285714285714" stroke="var(--grid)"/><text x="44" y="49.14285714285714" text-anchor="end">3,000</text><rect x="381.6" y="16" width="82.39999999999998" height="204" fill="var(--band)"/><text x="422.8" y="210" text-anchor="middle">knee</text><text x="52" y="238" text-anchor="middle">25</text><text x="134.4" y="238" text-anchor="middle">50</text><text x="216.8" y="238" text-anchor="middle">100</text><text x="299.2" y="238" text-anchor="middle">200</text><text x="381.6" y="238" text-anchor="middle">400</text><text x="464" y="238" text-anchor="middle">800</text><text x="258" y="256" text-anchor="middle">Concurrent connections</text><polyline points="52,180.54057142857144 134.4,178.55885714285714 216.8,178.90857142857143 299.2,157.9257142857143 381.6,177.68457142857142 464,31.445714285714303" fill="none" stroke="var(--series-1)" stroke-width="2" stroke-linejoin="round"/><circle cx="52" cy="180.54057142857144" r="4" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="2"/><rect class="hit" data-tip="25 connections: 677 ms" x="10.799999999999997" y="16" width="82.4" height="204"/><circle cx="134.4" cy="178.55885714285714" r="4" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="2"/><rect class="hit" data-tip="50 connections: 711 ms" x="93.2" y="16" width="82.4" height="204"/><circle cx="216.8" cy="178.90857142857143" r="4" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="2"/><rect class="hit" data-tip="100 connections: 705 ms" x="175.60000000000002" y="16" width="82.4" height="204"/><circle cx="299.2" cy="157.9257142857143" r="4" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="2"/><rect class="hit" data-tip="200 connections: 1,065 ms" x="258" y="16" width="82.4" height="204"/><circle cx="381.6" cy="177.68457142857142" r="4" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="2"/><text class="lab" x="373.6" y="199.68457142857142" text-anchor="end">726 ms</text><rect class="hit" data-tip="400 connections: 726 ms" x="340.40000000000003" y="16" width="82.4" height="204"/><circle cx="464" cy="31.445714285714303" r="4" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="2"/><text class="lab" x="456" y="21.445714285714303" text-anchor="end">3,235 ms</text><rect class="hit" data-tip="800 connections: 3,235 ms" x="422.8" y="16" width="82.4" height="204"/></svg></div>
+</div>
+
+<h2>Results by stage</h2>
+<div class="card">
+<table>
+<thead><tr><th>Connections</th><th>Req/sec</th><th>p50</th><th>p95</th><th>p99</th><th>Max</th><th>Requests</th><th>Errors</th></tr></thead>
+<tbody><tr><td>25</td><td>42.4</td><td>520 ms</td><td>677 ms</td><td>2,197 ms</td><td>2,928 ms</td><td>870</td><td>0%</td></tr><tr><td>50</td><td>89.9</td><td>520 ms</td><td>711 ms</td><td>1,353 ms</td><td>1,434 ms</td><td>1,855</td><td>0%</td></tr><tr><td>100</td><td>176.6</td><td>526 ms</td><td>705 ms</td><td>1,437 ms</td><td>1,768 ms</td><td>3,618</td><td>0%</td></tr><tr><td>200</td><td>322.4</td><td>539 ms</td><td>1,065 ms</td><td>2,426 ms</td><td>2,693 ms</td><td>6,618</td><td>0%</td></tr><tr class="hl"><td>400</td><td>656.6</td><td>540 ms</td><td>726 ms</td><td>2,273 ms</td><td>2,501 ms</td><td>13,475</td><td>0%</td></tr><tr><td>800</td><td>698.4</td><td>782 ms</td><td>3,235 ms</td><td>4,263 ms</td><td>4,394 ms</td><td>15,062</td><td>0%</td></tr></tbody>
+</table><p class="note">p50 / p95 / p99: 50%, 95% and 99% of requests were faster than this. Bold row: highest load with stable latency.</p></div>
+
+<h2>Load balancing across 3 Node.js processes</h2>
+<div class="card">
+<table>
+<thead><tr><th>Stage</th><th>Process :4001</th><th>Process :4002</th><th>Process :4003</th></tr></thead>
+<tbody><tr><td>400 connections</td><td>4,506 (33.4%)</td><td>4,472 (33.2%)</td><td>4,497 (33.4%)</td></tr><tr><td>800 connections</td><td>5,066 (33.6%)</td><td>5,005 (33.2%)</td><td>4,991 (33.1%)</td></tr></tbody>
+</table><p class="note">Nginx <code>least_conn</code> kept every process within 0.5% of one third of the traffic.</p></div>
+
+<h2>System under test</h2>
+<div class="card"><ul>
+<li>One AWS EC2 instance, 2 vCPU, region ap-southeast-2 (Sydney).</li>
+<li>Nginx (TLS, load balancer) in front of 3 Node.js (Express 5) processes on 127.0.0.1:4001-4003.</li>
+<li>Redis cache-aside with TTL and single-flight (stampede protection).</li>
+<li>MongoDB Atlas with compound indexes for every filter and sort.</li>
+</ul></div>
+
+<h2>Method</h2>
+<div class="card"><ul>
+<li>Read-only GET requests for product lists, with a random category (5) and sort order (4) each time.</li>
+<li>Stages of 25, 50, 100, 200, 400, 800 concurrent connections, 20 seconds each.</li>
+<li>Each connection sends its next request as soon as the previous one finishes (no idle time).</li>
+<li>Script: <code>load.mjs</code>. Raw output: <code>results-2026-12-04.jsonl</code>.</li>
+</ul></div>
+
+<h2>What the results show</h2>
+<div class="card"><ul>
+<li><b>Linear scaling up to 400 connections.</b> Throughput doubles each time the load doubles, and p50 stays at about 520-540 ms.</li>
+<li><b>The knee is between 400 and 800.</b> Throughput only grows from 656.6 to 698.4 req/s, and p95 jumps from 726 ms to 3,235 ms.</li>
+<li><b>No failures under overload.</b> The system slows down but doesn't break.</li>
+<li><b>Matches Little's law:</b> 400 connections ÷ 656.6 req/s ≈ 0.61 s, the measured response time.</li>
+<li><b>Estimated capacity: about 3,500 to 7,000 people browsing at once</b>, assuming one request every 5 to 10 seconds per person.</li>
+</ul></div>
+
+<h2>Limits of this test</h2>
+<div class="card"><ul>
+<li>The test ran from one laptop far from the server (about 370 ms round trip). Most of the p50 is network distance. The client may be the bottleneck, so the server's real limit may be higher.</li>
+<li>Only cached browsing traffic was tested. Login, checkout and orders weren't load-tested, so no test data would be written to production.</li>
+<li>One server: all 3 processes share 2 vCPU, and the server is a single point of failure.</li>
+</ul></div>
+</div><div class="tip" id="tip"></div><script>
+const t=document.getElementById("tip");
+document.querySelectorAll(".hit").forEach(el=>{
+  el.addEventListener("mousemove",e=>{t.textContent=el.dataset.tip;t.style.display="block";t.style.left=e.clientX+14+"px";t.style.top=e.clientY+14+"px"});
+  el.addEventListener("mouseleave",()=>{t.style.display="none"});
+});
+</script></body></html>
