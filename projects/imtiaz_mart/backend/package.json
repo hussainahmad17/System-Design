@@ -7,8 +7,8 @@
     "node": ">=22"
   },
   "scripts": {
-    "dev": "node --watch --env-file=.env src/server.js",
-    "start": "node --env-file=.env src/server.js",
+    "dev": "node init && node --watch --env-file=.env src/server.js",
+    "start": "node init && node --env-file=.env src/server.js",
     "worker:dev": "node --watch --env-file=.env src/worker.js",
     "worker": "node --env-file=.env src/worker.js",
     "test": "node --test \"test/**/*.test.js\"",
