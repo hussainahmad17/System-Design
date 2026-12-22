@@ -75,28 +75,28 @@ All of it runs on one AWS EC2 instance. The AWS security group allows only ports
 ## Concept notes
 
 **Basics**
-- [Planning before build](docs/planning_before_build.md)
-- [HLD (high-level design)](docs/hld.md) and [LLD (low-level design)](docs/lld.md)
-- [Monolithic architecture](docs/monolithic_arch.md)
-- [REST API](docs/REST%20API.md)
-- [Latency and throughput](docs/latency_&_throughput.md)
+- [Planning before build](docs/hld/planning_before_build.md)
+- [HLD (high-level design)](docs/hld/hld.md) and [LLD (low-level design)](docs/hld/lld.md)
+- [Monolithic architecture](docs/hld/monolithic_arch.md)
+- [REST API](docs/hld/REST%20API.md)
+- [Latency and throughput](docs/hld/latency_&_throughput.md)
 
 **Scaling and availability**
-- [Horizontal and vertical scaling](docs/Horizontal%20and%20vertical%20scaling.md)
-- [Availability and consistency](docs/availability&consistency.md)
-- [CAP theorem](docs/CAP%20Theorem.md)
-- [Redundancy and replication](docs/Redundancy%20and%20Replication.md)
-- [Nginx as a reverse proxy](docs/nginx_as_reverse_proxy.md)
-- [Nginx as a load balancer](docs/nginx_as_load_balancer.md)
-- [VM vs Docker container](docs/VM-vs-Docker_container.md)
+- [Horizontal and vertical scaling](docs/hld/Horizontal%20and%20vertical%20scaling.md)
+- [Availability and consistency](docs/hld/availability&consistency.md)
+- [CAP theorem](docs/hld/CAP%20Theorem.md)
+- [Redundancy and replication](docs/hld/Redundancy%20and%20Replication.md)
+- [Nginx as a reverse proxy](docs/hld/nginx_as_reverse_proxy.md)
+- [Nginx as a load balancer](docs/hld/nginx_as_load_balancer.md)
+- [VM vs Docker container](docs/hld/VM-vs-Docker_container.md)
 
 **Databases and caching**
-- [ACID properties](docs/ACID%20Properties.md)
-- [Normalization](docs/Normalization.md)
-- [Indexing](docs/indexing.md)
-- [Database optimization techniques](docs/db_optimization_techniques.md)
-- [Redis cache](docs/Redis_Cache.md)
-- [Bloom filter](docs/bloom_filter.md)
+- [ACID properties](docs/hld/ACID%20Properties.md)
+- [Normalization](docs/hld/Normalization.md)
+- [Indexing](docs/hld/indexing.md)
+- [Database optimization techniques](docs/hld/db_optimization_techniques.md)
+- [Redis cache](docs/hld/Redis_Cache.md)
+- [Bloom filter](docs/hld/bloom_filter.md)
 
 **System design case studies**
 - [URL shortener](docs/system_designs/url_shortner.md)

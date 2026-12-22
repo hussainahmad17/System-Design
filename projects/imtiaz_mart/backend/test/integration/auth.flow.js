@@ -109,7 +109,7 @@ try {
   assert.equal(r.status, 401);
   step("logout-all: old refresh token is rejected (tokenVersion bumped)");
 
-  // Prove the indexes are used, as docs/db_optimization_techniques.md (#11) says: don't guess, EXPLAIN
+  // Prove the indexes are used, as docs/hld/db_optimization_techniques.md (#11) says: don't guess, EXPLAIN
   const plan = await User.find({ email: person.email }, { _id: 0, email: 1 }).explain("executionStats");
   const stats = plan.executionStats;
   const planText = JSON.stringify(plan.queryPlanner.winningPlan);

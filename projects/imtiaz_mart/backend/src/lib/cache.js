@@ -1,6 +1,6 @@
 import { redis } from "../db/redis.js";
 
-// Cache-aside helper (docs/Redis_Cache.md):
+// Cache-aside helper (docs/hld/Redis_Cache.md):
 //   1. look in Redis       -> hit: return it, MongoDB is never touched
 //   2. miss: load from DB  -> store in Redis with a TTL -> return
 //
